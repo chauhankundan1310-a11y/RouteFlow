@@ -1,0 +1,118 @@
+import "./DocketEntry.css";
+
+function DocketEntry({ docket, onCancel, onSubmit }) {
+  const isEdit = Boolean(docket);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    onSubmit({
+      docketNumber: formData.get("docketNumber"),
+      docketDate: formData.get("docketDate"),
+      consignorName: formData.get("consignorName"),
+      consigneeName: formData.get("consigneeName"),
+      totalPackages: Number(formData.get("totalPackages")),
+      weight: formData.get("weight"),
+    });
+  };
+
+  return (
+    <div className="docketentry-page">
+
+      <div className="entry-navbar">
+        <h1>{isEdit ? "Edit Docket" : "Docket Entry"}</h1>
+        <button className="back-btn" onClick={onCancel}>
+          Back
+        </button>
+      </div>
+
+      <form className="entry-form" onSubmit={handleSubmit}>
+
+        <div className="form-row">
+          <div className="form-group">
+            <label>Docket Number</label>
+            <input
+              type="text"
+              name="docketNumber"
+              placeholder="Enter docket number"
+              defaultValue={docket?.docketNumber}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Docket Date</label>
+            <input
+              type="date"
+              name="docketDate"
+              defaultValue={docket?.docketDate}
+              required
+            />
+          </div>
+        </div>
+
+        <div className="form-row">
+          <div className="form-group">
+            <label>Consignor Name</label>
+            <input
+              type="text"
+              name="consignorName"
+              placeholder="Enter consignor name"
+              defaultValue={docket?.consignorName}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Consignee Name</label>
+            <input
+              type="text"
+              name="consigneeName"
+              placeholder="Enter consignee name"
+              defaultValue={docket?.consigneeName}
+              required
+            />
+          </div>
+        </div>
+
+        <div className="form-row">
+          <div className="form-group">
+            <label>Total Packages</label>
+            <input
+              type="number"
+              name="totalPackages"
+              placeholder="Enter total packages"
+              min="1"
+              defaultValue={docket?.totalPackages}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Weight</label>
+            <input
+              type="text"
+              name="weight"
+              placeholder="e.g. 45 kg"
+              defaultValue={docket?.weight}
+              required
+            />
+          </div>
+        </div>
+
+        <div className="form-actions">
+          <button type="button" className="cancel-btn" onClick={onCancel}>
+            Cancel
+          </button>
+          <button type="submit" className="submit-btn">
+            {isEdit ? "Update" : "Submit"}
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  );
+}
+
+export default DocketEntry;

@@ -1,0 +1,167 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  background: #ffffff;
+}
+
+/* Left Side */
+
+.login-left {
+  width: 55%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.login-left img {
+  width: 100%;
+  max-width: 650px;
+  height: 550px;
+  object-fit: contain;
+}
+
+/* Right Side */
+
+.login-right {
+  width: 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 370px;
+  color-scheme: light;
+}
+
+.brand-logo {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin: 0 auto 20px;
+}
+
+.login-form h1 {
+  font-size: 26px;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.login-subtitle {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.login-form form > label {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 7px;
+}
+
+.login-form form > input,
+.login-form select {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #999;
+  border-radius: 4px;
+  padding: 0 10px;
+  margin-bottom: 15px;
+  outline: none;
+  font-size: 13px;
+  background: #ffffff;
+  color: #111827;
+}
+
+.login-form form > input:focus,
+.login-form select:focus {
+  border-color: #2699bd;
+}
+
+/* Remember and Forgot Password */
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  font-size: 13px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #666;
+}
+
+.remember input {
+  cursor: pointer;
+  width: 15px;
+  height: 15px;
+  accent-color: #2699bd;
+}
+
+.login-options a {
+  color: #123b5d;
+  text-decoration: none;
+}
+
+/* Login Button */
+
+.login-btn {
+  display: block;
+  width: 150px;
+  height: 40px;
+  margin: 0 auto 15px;
+  background: #2699bd;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background: #167c9e;
+}
+
+/* Signup */
+
+.signup-text {
+  text-align: center;
+  font-size: 13px;
+  color: #333;
+  margin-top: 15px;
+}
+
+.signup-text a {
+  color: #123b5d;
+  text-decoration: none;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-left {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .login-left img {
+    height: 250px;
+  }
+
+  .login-right {
+    width: 100%;
+    padding: 20px;
+  }
+}
