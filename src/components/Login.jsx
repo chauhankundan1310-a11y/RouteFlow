@@ -1,36 +1,57 @@
-
+import { useState } from "react";
 import "./Login.css";
-import loginImage from "../assets/Login.jpg";
 import logo from "../assets/Logo.png";
 
+const CORRECT_PASSWORD = "12345";
+
 function Login({ onLogin }) {
+  const [error, setError] = useState("");
+
   const handleLogin = (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
+    const password = formData.get("password");
+
+    if (password !== CORRECT_PASSWORD) {
+      setError("Incorrect password. Please try again.");
+      return;
+    }
+
+    setError("");
     onLogin(formData.get("username"));
   };
 
   return (
     <div className="login-container">
 
-      {/* Left Side Illustration */}
+      {/* Left Side — Brand Panel */}
       <div className="login-left">
-  <img
-    src={loginImage}
-    alt="RouteFlow Courier Delivery"
-  />
-</div>
+        <div className="login-left-content">
+          <img className="brand-logo" src={logo} alt="RouteFlow" />
 
-      {/* Right Side Login Form */}
+          <h2>Deliver Smarter,<br />Track Better</h2>
+          <p className="login-tagline">
+            Manage dockets, routes, loading sheets and deliveries —
+            all in one place.
+          </p>
+
+          <ul className="login-features">
+            <li>Real-time delivery tracking</li>
+            <li>Automated loading sheets</li>
+            <li>Detailed reports &amp; analytics</li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Right Side — Login Form */}
       <div className="login-right">
 
         <div className="login-form">
 
-          <img className="brand-logo" src={logo} alt="RouteFlow" />
-
+          <span className="login-badge">Welcome back</span>
           <h1>Sign In</h1>
           <p className="login-subtitle">
-            Sign in to stay connected.
+            Enter your credentials to access your account.
           </p>
 
           <form onSubmit={handleLogin}>
@@ -39,19 +60,21 @@ function Login({ onLogin }) {
             <input
               type="text"
               name="username"
-              placeholder="Enter your username"
+              placeholder="Enter your Name"
+              autoComplete="off"
               required
             />
 
             <label>Password</label>
             <input
               type="password"
-              placeholder="Enter your password"
+              name="password"
+              placeholder="Enter 12345"
               required
             />
 
             <label>Select Year</label>
-            <select required defaultValue="26-27">
+            <select name="year" required defaultValue="26-27">
               <option value="26-27">26-27</option>
               <option value="27-28">27-28</option>
               <option value="28-29">28-29</option>
@@ -65,6 +88,8 @@ function Login({ onLogin }) {
 
               <a href="#forgot">Forgot Password</a>
             </div>
+
+            {error && <p className="login-error">{error}</p>}
 
             <button type="submit" className="login-btn">
               Sign in

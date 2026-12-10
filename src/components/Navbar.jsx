@@ -1,20 +1,28 @@
 import profileImg from "../assets/profile-img.png";
+import docketIcon from "../assets/docket.png";
+import docketTrackIcon from "../assets/DocketTrack.png";
+import loadingSheetIcon from "../assets/Loadingsheet.png";
 import "./Navbar.css";
 
-const navItems = ["Docket", "DocketTrack", "Loading Sheet"];
+const navItems = [
+  { label: "Docket", icon: docketIcon },
+  { label: "DocketTrack", icon: docketTrackIcon },
+  { label: "Loading Sheet", icon: loadingSheetIcon },
+];
 
 function Navbar({ userName, onLogout, activeItem, onSelect }) {
   return (
     <nav className="navbar">
 
       <ul className="nav-menu">
-        {navItems.map((item) => (
+        {navItems.map(({ label, icon }) => (
           <li
-            key={item}
-            className={item === activeItem ? "active" : ""}
-            onClick={() => onSelect(item)}
+            key={label}
+            className={label === activeItem ? "active" : ""}
+            onClick={() => onSelect(label)}
           >
-            {item}
+            <img className="nav-icon" src={icon} alt="" />
+            {label}
           </li>
         ))}
       </ul>

@@ -1,8 +1,152 @@
-.vehicles-page h1 {
-  color: #1e293b;
-  margin-bottom: 10px;
+/* Vehicles Header */
+
+.vehicles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-radius: 14px;
+  padding: 25px 30px;
+  margin-bottom: 25px;
 }
 
-.vehicles-page p {
+.vehicles-header-text h1 {
+  color: #1e293b;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.vehicles-header-text p {
   color: #64748b;
+  font-size: 14px;
+}
+
+.warehouse-img {
+  width: 160px;
+  height: auto;
+}
+
+/* Empty State */
+
+.vehicles-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.vehicles-empty img {
+  width: 160px;
+  margin-bottom: 15px;
+}
+
+.vehicles-empty p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Vehicles Grid */
+
+.vehicles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.vehicle-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.vehicle-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.vehicle-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.vehicle-img {
+  width: 90px;
+  height: auto;
+}
+
+.vehicle-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vehicle-status.transit {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.vehicle-status.delivered {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.vehicle-status.assigned {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.vehicle-status.available {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.vehicle-number {
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.vehicle-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vehicle-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.detail-label {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.detail-value {
+  color: #334155;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .vehicles-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .warehouse-img {
+    width: 120px;
+  }
 }

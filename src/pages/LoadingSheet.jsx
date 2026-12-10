@@ -2,7 +2,12 @@ import { useState } from "react";
 import LoadingSheetEntry from "./LoadingSheetEntry";
 import "./LoadingSheet.css";
 
-function LoadingSheet({ dockets = [], loadingSheets = [], setLoadingSheets }) {
+function LoadingSheet({
+  dockets = [],
+  routes = [],
+  loadingSheets = [],
+  setLoadingSheets,
+}) {
   const [showEntry, setShowEntry] = useState(false);
   const [editingSheet, setEditingSheet] = useState(null);
   const [sheet, setSheet] = useState(null);
@@ -66,6 +71,7 @@ function LoadingSheet({ dockets = [], loadingSheets = [], setLoadingSheets }) {
   if (showEntry) {
     return (
       <LoadingSheetEntry
+        routes={routes}
         onCancel={() => setShowEntry(false)}
         onSubmit={handleSubmit}
       />
@@ -76,6 +82,7 @@ function LoadingSheet({ dockets = [], loadingSheets = [], setLoadingSheets }) {
     return (
       <LoadingSheetEntry
         sheet={editingSheet}
+        routes={routes}
         onCancel={() => setEditingSheet(null)}
         onSubmit={handleUpdate}
       />

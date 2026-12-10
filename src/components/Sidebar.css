@@ -1,16 +1,17 @@
 .sidebar {
   width: 250px;
   min-height: 100vh;
-  background: #ffffff;
-  color: #1e293b;
+  background: linear-gradient(180deg, #0d2b5e 0%, #123a7d 100%);
+  color: #ffffff;
   padding: 25px 15px;
-  border-right: 1px solid #e2e8f0;
+  flex-shrink: 0;
 }
 
 .logo {
   width: 160px;
   height: auto;
   margin-bottom: 40px;
+  margin-left: 8px;
 }
 
 .menu {
@@ -18,20 +19,32 @@
 }
 
 .menu li {
-  padding: 15px;
-  margin-bottom: 10px;
-  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  margin-bottom: 8px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: 0.3s;
-  color: #334155;
+  transition: 0.25s;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.menu-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
 }
 
 .menu li:hover {
-  background: #eff6ff;
-  color: #2563eb;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
 .menu li.active {
   background: #2563eb;
   color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
 }

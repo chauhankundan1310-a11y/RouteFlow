@@ -31,7 +31,7 @@ function DocketEntry({ docket, onCancel, onSubmit }) {
         </button>
       </div>
 
-      <form className="entry-form" onSubmit={handleSubmit}>
+      <form className="entry-form" onSubmit={handleSubmit} autoComplete="off">
 
         <div className="form-row">
           <div className="form-group">
@@ -39,6 +39,7 @@ function DocketEntry({ docket, onCancel, onSubmit }) {
             <input
               type="text"
               name="docketNumber"
+              autoComplete="off"
               placeholder="Enter docket number"
               defaultValue={docket?.docketNumber}
               required
@@ -57,6 +58,7 @@ function DocketEntry({ docket, onCancel, onSubmit }) {
             <input
               type="text"
               name="consignorName"
+              autoComplete="off"
               placeholder="Enter consignor name"
               defaultValue={docket?.consignorName}
               required
@@ -68,6 +70,7 @@ function DocketEntry({ docket, onCancel, onSubmit }) {
             <input
               type="text"
               name="consigneeName"
+              autoComplete="off"
               placeholder="Enter consignee name"
               defaultValue={docket?.consigneeName}
               required
@@ -81,6 +84,7 @@ function DocketEntry({ docket, onCancel, onSubmit }) {
             <input
               type="number"
               name="totalPackages"
+              autoComplete="off"
               placeholder="Enter total packages"
               min="1"
               defaultValue={docket?.totalPackages}
@@ -93,6 +97,7 @@ function DocketEntry({ docket, onCancel, onSubmit }) {
             <input
               type="text"
               name="weight"
+              autoComplete="off"
               placeholder="e.g. 45 kg"
               defaultValue={docket?.weight}
               required
