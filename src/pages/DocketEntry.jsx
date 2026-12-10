@@ -1,3 +1,4 @@
+import DatePicker from "../components/DatePicker";
 import "./DocketEntry.css";
 
 function DocketEntry({ docket, onCancel, onSubmit }) {
@@ -6,6 +7,10 @@ function DocketEntry({ docket, onCancel, onSubmit }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
+    if (!formData.get("docketDate")) {
+      alert("Please select a docket date.");
+      return;
+    }
     onSubmit({
       docketNumber: formData.get("docketNumber"),
       docketDate: formData.get("docketDate"),
@@ -42,12 +47,7 @@ function DocketEntry({ docket, onCancel, onSubmit }) {
 
           <div className="form-group">
             <label>Docket Date</label>
-            <input
-              type="date"
-              name="docketDate"
-              defaultValue={docket?.docketDate}
-              required
-            />
+            <DatePicker name="docketDate" defaultValue={docket?.docketDate} />
           </div>
         </div>
 

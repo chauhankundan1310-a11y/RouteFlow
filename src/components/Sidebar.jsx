@@ -1,4 +1,4 @@
-import logo from "../assets/Logo.png";
+import logo from "../assets/Logo2.png";
 import "./Sidebar.css";
 
 const menuItems = [

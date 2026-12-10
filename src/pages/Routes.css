@@ -1,8 +1,85 @@
-.routes-page h1 {
-  color: #1e293b;
-  margin-bottom: 10px;
+.routes-page {
+  min-height: 100%;
 }
 
-.routes-page p {
-  color: #64748b;
+/* Routes Navbar */
+
+.routes-navbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.create-route-btn {
+  height: 42px;
+  padding: 0 24px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.create-route-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Routes Table */
+
+.routes-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.routes-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.routes-table td {
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.routes-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.routes-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.empty-row {
+  text-align: center;
+  color: #94a3b8;
+  padding: 30px 18px;
+}
+
+.action-btn {
+  border: 1px solid #2563eb;
+  background: white;
+  color: #2563eb;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action-btn:hover {
+  background: #2563eb;
+  color: white;
 }

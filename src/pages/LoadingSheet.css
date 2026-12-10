@@ -1,8 +1,269 @@
-.loadingsheet-page h1 {
-  color: #1e293b;
-  margin-bottom: 10px;
+.loadingsheet-page {
+  min-height: 100%;
 }
 
-.loadingsheet-page p {
+/* Create Button */
+
+.ls-navbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.create-ls-btn {
+  height: 42px;
+  padding: 0 24px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.create-ls-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Sheet Navbar */
+
+.sheet-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.back-btn {
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #334155;
+  padding: 9px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: #f1f5f9;
+}
+
+.print-btn {
+  border: none;
+  background: #16a34a;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.print-btn:hover {
+  background: #15803d;
+}
+
+/* Loading Sheet Document */
+
+.loading-sheet {
+  background: white;
+  border-radius: 12px;
+  padding: 35px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.sheet-header {
+  text-align: center;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #2563eb;
+  padding-bottom: 15px;
+}
+
+.sheet-header h1 {
+  color: #1e293b;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.sheet-header p {
   color: #64748b;
+  font-size: 14px;
+}
+
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sheet-table th,
+.sheet-table td {
+  padding: 13px 16px;
+  font-size: 14px;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.sheet-table th {
+  width: 35%;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+}
+
+.sheet-table td {
+  color: #334155;
+}
+
+.sheet-footer {
+  margin-top: 40px;
+  text-align: right;
+}
+
+.sheet-footer p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Sheets List Table */
+
+.sheets-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.sheets-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sheets-table td {
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.sheets-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.sheets-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sheet-number {
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.view-btn {
+  border: 1px solid #2563eb;
+  background: white;
+  color: #2563eb;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-btn:hover {
+  background: #2563eb;
+  color: white;
+}
+
+.edit-btn {
+  border: 1px solid #2563eb;
+  background: white;
+  color: #2563eb;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.edit-btn:hover {
+  background: #2563eb;
+  color: white;
+}
+
+.empty-row {
+  text-align: center;
+  color: #94a3b8;
+  padding: 30px 18px;
+}
+
+/* Docket Details Table */
+
+.dockets-heading {
+  color: #1e293b;
+  font-size: 17px;
+  margin: 25px 0 12px;
+}
+
+.sheet-table-wrap {
+  overflow-x: auto;
+}
+
+.dockets-table {
+  min-width: 100%;
+}
+
+.dockets-table td {
+  text-align: left;
+}
+
+.docket-number {
+  font-weight: 600;
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+
+.total-row th,
+.total-row td {
+  background: #eff6ff;
+  font-weight: 700;
+  color: #1e293b;
+  border-top: 2px solid #2563eb;
+}
+
+.not-found {
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* Print */
+
+@media print {
+  .sidebar,
+  .navbar,
+  .no-print {
+    display: none !important;
+  }
+
+  .dashboard-content {
+    padding: 0;
+  }
+
+  .loading-sheet {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    max-width: 100%;
+  }
 }

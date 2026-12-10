@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
 import Deliveries from "../pages/Deliveries";
@@ -25,9 +25,48 @@ const navPages = {
   "Loading Sheet": LoadingSheet,
 };
 
+const loadFromStorage = (key) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    return [];
+  }
+};
+
 function Dashboard({ userName, onLogout }) {
   const [activePage, setActivePage] = useState("Dashboard");
   const [activeNav, setActiveNav] = useState(null);
+  const [dockets, setDockets] = useState(() => loadFromStorage("rf_dockets"));
+  const [routes, setRoutes] = useState(() => loadFromStorage("rf_routes"));
+  const [loadingSheets, setLoadingSheets] = useState(() =>
+    loadFromStorage("rf_loading_sheets")
+  );
+  const [inTransit, setInTransit] = useState(() =>
+    loadFromStorage("rf_in_transit")
+  );
+  const [delivered, setDelivered] = useState(() =>
+    loadFromStorage("rf_delivered")
+  );
+
+  useEffect(() => {
+    localStorage.setItem("rf_dockets", JSON.stringify(dockets));
+  }, [dockets]);
+
+  useEffect(() => {
+    localStorage.setItem("rf_routes", JSON.stringify(routes));
+  }, [routes]);
+
+  useEffect(() => {
+    localStorage.setItem("rf_loading_sheets", JSON.stringify(loadingSheets));
+  }, [loadingSheets]);
+
+  useEffect(() => {
+    localStorage.setItem("rf_in_transit", JSON.stringify(inTransit));
+  }, [inTransit]);
+
+  useEffect(() => {
+    localStorage.setItem("rf_delivered", JSON.stringify(delivered));
+  }, [delivered]);
 
   const ActivePage = pages[activePage];
   const ActiveNavPage = navPages[activeNav];
@@ -37,9 +76,27 @@ function Dashboard({ userName, onLogout }) {
     setActiveNav(null);
   };
 
+  const countSheetDockets = (sheetNo) =>
+    loadingSheets.find((sheet) => sheet.sheetNo === sheetNo)
+      ?.docketDetails.length || 0;
+
+  const deliveredDocketCount = delivered.reduce(
+    (sum, vehicle) => sum + countSheetDockets(vehicle.sheetNo),
+    0
+  );
+  const transitDocketCount = inTransit.reduce(
+    (sum, vehicle) => sum + countSheetDockets(vehicle.sheetNo),
+    0
+  );
+  const pendingDocketCount =
+    dockets.length - transitDocketCount - deliveredDocketCount;
+
   return (
     <div className="dashboard">
-      <Sidebar activeItem={activePage} onSelect={handleSidebarSelect} />
+      <Sidebar
+        activeItem={activeNav ? null : activePage}
+        onSelect={handleSidebarSelect}
+      />
 
       <div className="main-content">
         <Navbar
@@ -51,7 +108,16 @@ function Dashboard({ userName, onLogout }) {
 
         <div className="dashboard-content">
           {ActiveNavPage ? (
-            <ActiveNavPage />
+            <ActiveNavPage
+              dockets={dockets}
+              setDockets={setDockets}
+              routes={routes}
+              setRoutes={setRoutes}
+              loadingSheets={loadingSheets}
+              setLoadingSheets={setLoadingSheets}
+              inTransit={inTransit}
+              setInTransit={setInTransit}
+            />
           ) : activePage === "Dashboard" ? (
             <>
               <h1>Dashboard</h1>
@@ -61,32 +127,48 @@ function Dashboard({ userName, onLogout }) {
 
                 <div className="stat-card">
                   <h3>Total Deliveries</h3>
-                  <h2>120</h2>
-                  <p>All deliveries</p>
+                  <h2>{loadingSheets.length}</h2>
+                  <p>Loading sheets created</p>
+                </div>
+
+                <div className="stat-card">
+                  <h3>Total Dockets</h3>
+                  <h2>{dockets.length}</h2>
+                  <p>All dockets</p>
                 </div>
 
                 <div className="stat-card">
                   <h3>Pending</h3>
-                  <h2>25</h2>
-                  <p>Waiting for delivery</p>
+                  <h2>{pendingDocketCount}</h2>
+                  <p>Dockets not dispatched</p>
                 </div>
 
                 <div className="stat-card">
                   <h3>Delivered</h3>
-                  <h2>80</h2>
-                  <p>Successfully delivered</p>
+                  <h2>{deliveredDocketCount}</h2>
+                  <p>Dockets delivered</p>
                 </div>
 
                 <div className="stat-card">
                   <h3>In Transit</h3>
-                  <h2>15</h2>
-                  <p>On the way</p>
+                  <h2>{transitDocketCount}</h2>
+                  <p>Dockets on the way</p>
                 </div>
 
               </div>
             </>
           ) : (
-            <ActivePage />
+            <ActivePage
+              dockets={dockets}
+              setDockets={setDockets}
+              routes={routes}
+              setRoutes={setRoutes}
+              loadingSheets={loadingSheets}
+              inTransit={inTransit}
+              setInTransit={setInTransit}
+              delivered={delivered}
+              setDelivered={setDelivered}
+            />
           )}
         </div>
       </div>
