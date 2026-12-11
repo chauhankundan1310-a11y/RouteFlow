@@ -23,6 +23,7 @@ import Reports from "../pages/Reports";
 import Docket from "../pages/Docket";
 import DocketTrack from "../pages/DocketTrack";
 import LoadingSheet from "../pages/LoadingSheet";
+import RaiseTicket from "../pages/RaiseTicket";
 import iconDeliveries from "../assets/icon_deliveries.png";
 import iconDockets from "../assets/icon_dockets.png";
 import iconPending from "../assets/icon_pending.png";
@@ -42,6 +43,7 @@ const navPages = {
   Docket,
   DocketTrack,
   "Loading Sheet": LoadingSheet,
+  RaiseTicket,
 };
 
 const loadFromStorage = (key) => {

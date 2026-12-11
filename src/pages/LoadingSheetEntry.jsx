@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
+import loadingSheetIcon from "../assets/Loadingsheet.png";
 import "./LoadingSheetEntry.css";
 
-function LoadingSheetEntry({ sheet, routes = [], onCancel, onSubmit }) {
+function LoadingSheetEntry({ sheet, dockets = [], routes = [], loadingSheets = [], onCancel, onSubmit }) {
   const isEdit = Boolean(sheet);
   const [selectedVehicle, setSelectedVehicle] = useState(sheet?.vehicleNumber || "");
 
@@ -33,16 +34,58 @@ function LoadingSheetEntry({ sheet, routes = [], onCancel, onSubmit }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
+    const docketNumbers = formData
+      .get("docketNumber")
+      .split(/[,\n\t;]+/)
+      .map((num) => num.trim())
+      .filter(Boolean);
+
+    const existingDockets = new Set(
+      dockets.map((d) => String(d.docketNumber).toLowerCase())
+    );
+    (sheet?.docketDetails || []).forEach((d) =>
+      existingDockets.add(String(d.docketNumber).toLowerCase())
+    );
+    const unknown = docketNumbers.filter(
+      (num) => !existingDockets.has(num.toLowerCase())
+    );
+    if (unknown.length > 0) {
+      alert(
+        `Docket number(s) not found. Create them on the Docket page first: ${unknown.join(", ")}`
+      );
+      return;
+    }
+
+    const lowered = docketNumbers.map((num) => num.toLowerCase());
+    if (new Set(lowered).size !== lowered.length) {
+      alert("Duplicate docket numbers entered. Each docket can only be added once.");
+      return;
+    }
+
+    const usedNumbers = new Set(
+      loadingSheets
+        .filter((item) => item.sheetNo !== sheet?.sheetNo)
+        .flatMap((item) =>
+          item.docketDetails.map((d) => String(d.docketNumber).toLowerCase())
+        )
+    );
+    const duplicates = docketNumbers.filter((num) =>
+      usedNumbers.has(num.toLowerCase())
+    );
+
+    if (duplicates.length > 0) {
+      alert(
+        `Docket number(s) already used in another loading sheet: ${duplicates.join(", ")}`
+      );
+      return;
+    }
+
     onSubmit({
       vehicleNumber: formData.get("vehicleNumber"),
       driverName: formData.get("driverName"),
       driverNumber: formData.get("driverNumber"),
       route: formData.get("route"),
-      docketNumbers: formData
-        .get("docketNumber")
-        .split(/[,\n\t;]+/)
-        .map((num) => num.trim())
-        .filter(Boolean),
+      docketNumbers,
     });
   };
 
@@ -50,7 +93,15 @@ function LoadingSheetEntry({ sheet, routes = [], onCancel, onSubmit }) {
     <div className="lsentry-page">
 
       <div className="entry-navbar">
-        <h1>{isEdit ? "Edit Loading Sheet" : "Create Loading Sheet"}</h1>
+        <div className="lsentry-title">
+          <span className="lsentry-title-icon">
+            <img src={loadingSheetIcon} alt="" />
+          </span>
+          <div>
+            <h1>{isEdit ? "Edit Loading Sheet" : "Create Loading Sheet"}</h1>
+            <p>{isEdit ? "Update loading sheet details" : "Fill in the details to create a loading sheet"}</p>
+          </div>
+        </div>
         <button className="back-btn" onClick={onCancel}>
           Back
         </button>
@@ -123,7 +174,7 @@ function LoadingSheetEntry({ sheet, routes = [], onCancel, onSubmit }) {
             <textarea
               name="docketNumber"
               placeholder="Paste or type docket numbers (comma, space or new line separated)"
-              rows="3"
+              rows="2"
               defaultValue={sheet?.docketNumbers?.join(", ")}
               required
             />

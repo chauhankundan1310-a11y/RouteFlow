@@ -1,4 +1,5 @@
 import { useState } from "react";
+import docketTrackIcon from "../assets/DocketTrack.png";
 import "./DocketTrack.css";
 
 const detailFields = [
@@ -86,7 +87,15 @@ function DocketTrack({ dockets }) {
     <div className="dockettrack-page">
 
       <div className="track-navbar">
-        <h1>DocketTrack</h1>
+        <div className="track-title">
+          <span className="track-title-icon">
+            <img src={docketTrackIcon} alt="" />
+          </span>
+          <div>
+            <h1>DocketTrack</h1>
+            <p>Track your docket status and history</p>
+          </div>
+        </div>
       </div>
 
       <form className="track-search-bar" onSubmit={handleTrack}>

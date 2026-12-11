@@ -75,6 +75,7 @@ function Docket({ dockets, setDockets }) {
   if (showEntry) {
     return (
       <DocketEntry
+        dockets={dockets}
         onCancel={() => setShowEntry(false)}
         onSubmit={handleCreate}
       />
@@ -85,6 +86,7 @@ function Docket({ dockets, setDockets }) {
     return (
       <DocketEntry
         docket={dockets[editingIndex]}
+        dockets={dockets}
         onCancel={() => setEditingIndex(null)}
         onSubmit={handleUpdate}
       />

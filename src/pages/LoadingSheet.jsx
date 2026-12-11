@@ -1,5 +1,6 @@
 import { useState } from "react";
 import LoadingSheetEntry from "./LoadingSheetEntry";
+import loadingSheetIcon from "../assets/Loadingsheet.png";
 import "./LoadingSheet.css";
 
 function LoadingSheet({
@@ -7,6 +8,7 @@ function LoadingSheet({
   routes = [],
   loadingSheets = [],
   setLoadingSheets,
+  delivered = [],
 }) {
   const [showEntry, setShowEntry] = useState(false);
   const [editingSheet, setEditingSheet] = useState(null);
@@ -55,6 +57,20 @@ function LoadingSheet({
     window.print();
   };
 
+  const deliveredSheetNos = new Set(
+    delivered.map((vehicle) => vehicle.sheetNo)
+  );
+
+  const isDelivered = (sheetNo) => deliveredSheetNos.has(sheetNo);
+
+  const handleEdit = (item) => {
+    if (isDelivered(item.sheetNo)) {
+      alert(`Loading sheet ${item.sheetNo} is already delivered and cannot be edited.`);
+      return;
+    }
+    setEditingSheet(item);
+  };
+
   const totalPackages = sheet
     ? sheet.docketDetails.reduce(
         (sum, docket) => sum + (docket.details?.totalPackages || 0),
@@ -71,7 +87,9 @@ function LoadingSheet({
   if (showEntry) {
     return (
       <LoadingSheetEntry
+        dockets={dockets}
         routes={routes}
+        loadingSheets={loadingSheets}
         onCancel={() => setShowEntry(false)}
         onSubmit={handleSubmit}
       />
@@ -82,7 +100,9 @@ function LoadingSheet({
     return (
       <LoadingSheetEntry
         sheet={editingSheet}
+        dockets={dockets}
         routes={routes}
+        loadingSheets={loadingSheets}
         onCancel={() => setEditingSheet(null)}
         onSubmit={handleUpdate}
       />
@@ -182,6 +202,15 @@ function LoadingSheet({
     <div className="loadingsheet-page">
 
       <div className="ls-navbar">
+        <div className="ls-title">
+          <span className="ls-title-icon">
+            <img src={loadingSheetIcon} alt="" />
+          </span>
+          <div>
+            <h1>Loading Sheet</h1>
+            <p>Create and manage loading sheets</p>
+          </div>
+        </div>
         <button className="create-ls-btn" onClick={() => setShowEntry(true)}>
           Create Loading Sheet
         </button>
@@ -226,7 +255,13 @@ function LoadingSheet({
                   </button>
                   <button
                     className="edit-btn"
-                    onClick={() => setEditingSheet(item)}
+                    disabled={isDelivered(item.sheetNo)}
+                    title={
+                      isDelivered(item.sheetNo)
+                        ? "Delivered sheets cannot be edited"
+                        : ""
+                    }
+                    onClick={() => handleEdit(item)}
                   >
                     Edit
                   </button>

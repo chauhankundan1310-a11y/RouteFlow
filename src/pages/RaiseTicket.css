@@ -1,0 +1,134 @@
+.raiseticket-page {
+  padding: 30px;
+}
+
+.raiseticket-page h1 {
+  color: #1e293b;
+  margin-bottom: 0;
+}
+
+/* Raise Ticket Navbar */
+
+.raiseticket-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+/* Ticket Title */
+
+.ticket-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ticket-title-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #c0cbeb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  flex-shrink: 0;
+  padding: 8px;
+}
+
+.ticket-title-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ticket-title h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.ticket-title p {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Search Bar */
+
+.ticket-search-bar {
+  display: flex;
+  gap: 12px;
+  max-width: 700px;
+}
+
+.ticket-action {
+  width: 220px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  background: #ffffff;
+  color: #111827;
+}
+
+.ticket-action:focus {
+  border-color: #2563eb;
+}
+
+.ticket-input {
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  background: #ffffff;
+  color: #111827;
+}
+
+.ticket-input:focus {
+  border-color: #2563eb;
+}
+
+.ticket-input:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.ticket-delete-btn {
+  height: 44px;
+  padding: 0 26px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.ticket-delete-btn:hover {
+  background: #b91c1c;
+}
+
+.ticket-message {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.ticket-message.success {
+  color: #16a34a;
+}
+
+.ticket-message.error {
+  color: #dc2626;
+}

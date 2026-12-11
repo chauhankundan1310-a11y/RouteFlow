@@ -1,7 +1,7 @@
 import DatePicker from "../components/DatePicker";
 import "./DocketEntry.css";
 
-function DocketEntry({ docket, onCancel, onSubmit }) {
+function DocketEntry({ docket, dockets = [], onCancel, onSubmit }) {
   const isEdit = Boolean(docket);
 
   const handleSubmit = (e) => {
@@ -11,8 +11,23 @@ function DocketEntry({ docket, onCancel, onSubmit }) {
       alert("Please select a docket date.");
       return;
     }
+
+    const docketNumber = formData.get("docketNumber").trim();
+    if (!/^\d{4}$/.test(docketNumber)) {
+      alert("Docket number must be exactly 4 digits.");
+      return;
+    }
+    if (
+      dockets.some(
+        (item) => item.docketNumber === docketNumber && item !== docket
+      )
+    ) {
+      alert(`Docket number ${docketNumber} already exists.`);
+      return;
+    }
+
     onSubmit({
-      docketNumber: formData.get("docketNumber"),
+      docketNumber,
       docketDate: formData.get("docketDate"),
       consignorName: formData.get("consignorName"),
       consigneeName: formData.get("consigneeName"),
@@ -40,8 +55,14 @@ function DocketEntry({ docket, onCancel, onSubmit }) {
               type="text"
               name="docketNumber"
               autoComplete="off"
-              placeholder="Enter docket number"
+              inputMode="numeric"
+              pattern="\d{4}"
+              maxLength={4}
+              placeholder="Enter 4-digit docket number"
               defaultValue={docket?.docketNumber}
+              onInput={(e) => {
+                e.target.value = e.target.value.replace(/\D/g, "");
+              }}
               required
             />
           </div>

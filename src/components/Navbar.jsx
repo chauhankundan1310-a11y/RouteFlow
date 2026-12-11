@@ -2,12 +2,14 @@ import profileImg from "../assets/profile-img.png";
 import docketIcon from "../assets/docket.png";
 import docketTrackIcon from "../assets/DocketTrack.png";
 import loadingSheetIcon from "../assets/Loadingsheet.png";
+import riseTicketIcon from "../assets/RiseTicket.png";
 import "./Navbar.css";
 
 const navItems = [
   { label: "Docket", icon: docketIcon },
   { label: "DocketTrack", icon: docketTrackIcon },
   { label: "Loading Sheet", icon: loadingSheetIcon },
+  { label: "RaiseTicket", icon: riseTicketIcon },
 ];
 
 function Navbar({ userName, onLogout, activeItem, onSelect }) {
@@ -21,7 +23,7 @@ function Navbar({ userName, onLogout, activeItem, onSelect }) {
             className={label === activeItem ? "active" : ""}
             onClick={() => onSelect(label)}
           >
-            <img className="nav-icon" src={icon} alt="" />
+            {icon && <img className="nav-icon" src={icon} alt="" />}
             {label}
           </li>
         ))}
