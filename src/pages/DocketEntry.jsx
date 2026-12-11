@@ -1,4 +1,5 @@
 import DatePicker from "../components/DatePicker";
+import docketIcon from "../assets/docket.png";
 import "./DocketEntry.css";
 
 function DocketEntry({ docket, dockets = [], onCancel, onSubmit }) {
@@ -40,7 +41,15 @@ function DocketEntry({ docket, dockets = [], onCancel, onSubmit }) {
     <div className="docketentry-page">
 
       <div className="entry-navbar">
-        <h1>{isEdit ? "Edit Docket" : "Docket Entry"}</h1>
+        <div className="docketentry-title">
+          <span className="docketentry-title-icon">
+            <img src={docketIcon} alt="" />
+          </span>
+          <div>
+            <h1>{isEdit ? "Edit Docket" : "Docket Entry"}</h1>
+            <p>{isEdit ? "Update docket details" : "Fill in the details to create a docket"}</p>
+          </div>
+        </div>
         <button className="back-btn" onClick={onCancel}>
           Back
         </button>

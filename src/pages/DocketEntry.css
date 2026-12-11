@@ -12,6 +12,46 @@
   margin-bottom: 25px;
 }
 
+/* Docket Entry Title */
+
+.docketentry-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.docketentry-title-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #c0cbeb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  flex-shrink: 0;
+  padding: 8px;
+}
+
+.docketentry-title-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.docketentry-title h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.docketentry-title p {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
 .back-btn {
   border: 1px solid #cbd5e1;
   background: white;
