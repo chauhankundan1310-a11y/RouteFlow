@@ -172,6 +172,10 @@
   gap: 20px;
 }
 
+.charts-row-full {
+  grid-template-columns: 1fr;
+}
+
 .chart-card {
   background: white;
   border-radius: 14px;

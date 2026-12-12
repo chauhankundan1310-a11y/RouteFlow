@@ -10,8 +10,6 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  LineChart,
-  Line,
   Legend,
 } from "recharts";
 import Sidebar from "./Sidebar";
@@ -152,13 +150,6 @@ function Dashboard({ userName, onLogout }) {
     }).length;
     return { day: label, deliveries: count };
   });
-
-  const lineData = dailyData.map((item, i) => ({
-    ...item,
-    cumulative: dailyData
-      .slice(0, i + 1)
-      .reduce((sum, d) => sum + d.deliveries, 0),
-  }));
 
   const activityItems = [
     ...delivered.map((vehicle) => ({
@@ -352,8 +343,8 @@ function Dashboard({ userName, onLogout }) {
                 </div>
               </div>
 
-              {/* Charts Row 2: Bar + Line */}
-              <div className="charts-row">
+              {/* Charts Row 2: Bar */}
+              <div className="charts-row charts-row-full">
                 <div className="chart-card">
                   <h3 className="chart-title">Daily Deliveries (Last 7 Days)</h3>
                   <ResponsiveContainer width="100%" height={240}>
@@ -364,35 +355,6 @@ function Dashboard({ userName, onLogout }) {
                       <Tooltip />
                       <Bar dataKey="deliveries" fill="#2563eb" radius={[6, 6, 0, 0]} />
                     </BarChart>
-                  </ResponsiveContainer>
-                </div>
-
-                <div className="chart-card">
-                  <h3 className="chart-title">Delivery Performance Trend</h3>
-                  <ResponsiveContainer width="100%" height={240}>
-                    <LineChart data={lineData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                      <XAxis dataKey="day" tick={{ fontSize: 12 }} />
-                      <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-                      <Tooltip />
-                      <Legend />
-                      <Line
-                        type="monotone"
-                        dataKey="deliveries"
-                        stroke="#2563eb"
-                        strokeWidth={2}
-                        dot={{ r: 4 }}
-                        name="Daily"
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="cumulative"
-                        stroke="#16a34a"
-                        strokeWidth={2}
-                        dot={{ r: 4 }}
-                        name="Cumulative"
-                      />
-                    </LineChart>
                   </ResponsiveContainer>
                 </div>
               </div>
